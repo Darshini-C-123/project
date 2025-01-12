@@ -43,8 +43,10 @@ type FormData = {
       types: string[];
     };
   };
-  numberOfDays?: string; // Days are stored as a string from the input field
+  // numberOfDays?: string; // Days are stored as a string from the input field
   budget?: string;
+  startDate?: string;
+  endDate?: string;
   traveler?: string;
 };
 
@@ -72,16 +74,27 @@ const CreateTrip = () => {
     console.log(formData);
   }, [formData]);
 
+  const calculateNumberOfDays = (start: string, end: string) => {
+    const startDateObj = new Date(start);
+    const endDateObj = new Date(end);
+    const diffTime = endDateObj.getTime() - startDateObj.getTime();
+    const diffDays = diffTime / (1000 * 60 * 60 * 24); // Convert milliseconds to days
+    return Math.ceil(diffDays);
+  };
+
   const onGenerateTrip = async () => {
-    if (Number(formData.numberOfDays) > 5) {
-      console.log("Please enter trip less than 5");
-      toast.error("Number of days should be less than  days");
+    const noOfDays = calculateNumberOfDays(
+      formData.startDate,
+      formData.endDate
+    );
+    if (Number(noOfDays) > 5) {
+      toast.error("Please enter trip less than 5 days");
       return;
     }
 
     if (
       !formData.location ||
-      !formData.numberOfDays ||
+      !formData.startDate ||
       !formData.budget ||
       !formData.traveler
     ) {
@@ -91,12 +104,11 @@ const CreateTrip = () => {
 
     const FINAL_PROMPT = generateAiPrompt
       .replace("{location}", formData.location.label)
-      .replace("{numberOfDays}", formData.numberOfDays)
+      .replace("{startDate}", formData.startDate)
+      .replace("{endDate}", formData.endDate)
       .replace("{budget}", formData.budget)
       .replace("{traveler}", formData.traveler)
-      .replace("{numberOfDays}", formData.numberOfDays);
-
-    console.log(FINAL_PROMPT);
+      .replace("{numberOfDays}", noOfDays.toString());
 
     if (!session?.user) {
       setOpenDialog(true);

@@ -21,8 +21,6 @@ const InfoSection = ({ trip }: { trip: ViewTripProps }) => {
       textQuery: trip?.userSelection?.location?.label,
     };
 
-    console.log(data);
-
     await GetPlaceDetails(data).then((res) => {
       const photoUrl = PHOTO_REF_URL.replace(
         "{NAME}",

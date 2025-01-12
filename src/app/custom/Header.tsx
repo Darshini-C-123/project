@@ -5,13 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
-import Logo from "../../images/logo.svg";
+// import Logo from "../../images/logo.svg";
 
 const Header = () => {
   return (
     <div className="p-3 shadow-sm flex justify-between items-center px-5 ">
       <Link href="/">
-        <img src={Logo.src} />
+        {/* <img src={Logo.src} /> */}
+        <h2 className="font-bold text-xl">Travel Genie</h2>
       </Link>
       <div className="flex gap-5">
         <NavLinks />
@@ -26,6 +27,7 @@ const NavLinks = () => {
 
   const links = [
     { label: "My Trips", href: "/my-trips" },
+    { label: "Create Trip", href: "/create-trip" },
 
     // { label: "Tracking", href: "/tracking" },
   ];

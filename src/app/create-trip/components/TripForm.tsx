@@ -25,6 +25,22 @@ const TripForm = ({
 }) => {
   const [value, setValue] = useState<GooglePlacesValue | null>(null);
 
+  const [startDate, setStartDate] = useState<string>(
+    new Date().toISOString().split("T")[0]
+  );
+  const [endDate, setEndDate] = useState<string>("");
+
+  const handleEndDateChange = (date: string) => {
+    if (new Date(date) <= new Date(startDate)) {
+      alert(
+        "End date must be a future date and cannot be the same as the start date."
+      );
+      return;
+    }
+    setEndDate(date);
+    onInput("endDate", date);
+  };
+
   console.log(value);
   return (
     <div className="mt-20 flex flex-col gap-10">
@@ -44,14 +60,41 @@ const TripForm = ({
         />
       </div>
       <div>
-        <h2 className="text-xl my-3 font-medium">How many days?</h2>
-        <Input
+        {/* <h2 className="text-xl my-3 font-medium">How many days?</h2> */}
+        {/* <Input
           placeholder="Ex: 2"
           type="number"
           onChange={(e) => {
             onInput("numberOfDays", e.target.value);
           }}
-        />
+        /> */}
+
+        <div>
+          <h2 className="text-xl my-3 font-medium">Start Date</h2>
+          <Input
+            type="date"
+            value={startDate}
+            min={new Date().toISOString().split("T")[0]} // Ensure no past dates
+            onChange={(e) => {
+              setStartDate(e.target.value);
+              setEndDate(""); // Reset end date to enforce new validation
+              onInput("startDate", e.target.value);
+            }}
+          />
+        </div>
+        <div>
+          <h2 className="text-xl my-3 font-medium">End Date</h2>
+          <Input
+            type="date"
+            value={endDate}
+            min={
+              new Date(new Date(startDate).getTime() + 24 * 60 * 60 * 1000)
+                .toISOString()
+                .split("T")[0]
+            } // Ensure end date is at least 1 day after the start date
+            onChange={(e) => handleEndDateChange(e.target.value)}
+          />
+        </div>
       </div>
     </div>
   );
