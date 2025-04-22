@@ -12,7 +12,7 @@ const Header = () => {
     <div className="p-3 shadow-sm flex justify-between items-center px-5 ">
       <Link href="/">
         {/* <img src={Logo.src} /> */}
-        <h2 className="font-bold text-xl">Travel Genie</h2>
+        <h2 className="font-bold text-xl">Travel With MRDJ</h2>
       </Link>
       <div className="flex gap-5">
         <NavLinks />
