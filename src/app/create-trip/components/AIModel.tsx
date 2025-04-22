@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
-const apiKey = "AIzaSyD_E6bnI05qX88YsdyfSdkV2A3qEkLePY0";
+const apiKey = "AIzaSyCLfKPHrD-GhhmJRgtKrCYLAYKUGj9kt5o";
 const genAI = new GoogleGenerativeAI(apiKey);
 
 const model = genAI.getGenerativeModel({
